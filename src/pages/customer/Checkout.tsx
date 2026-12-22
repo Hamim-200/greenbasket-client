@@ -20,7 +20,7 @@ import type { PaymentMethod } from '@/types/order'
 
 const METHODS: { value: PaymentMethod; title: string; description: string; icon: typeof Banknote; available: boolean }[] = [
   { value: 'cod', title: 'Cash on delivery', description: 'Pay the rider when your groceries arrive.', icon: Banknote, available: true },
-  { value: 'online', title: 'Card payment', description: 'Pay securely with Stripe. Coming in the next update.', icon: CreditCard, available: false },
+  { value: 'online', title: 'Card payment', description: 'Pay now on the secure Stripe page.', icon: CreditCard, available: true },
 ]
 
 export function Checkout() {
@@ -29,6 +29,7 @@ export function Checkout() {
   const { data: cart, isLoading, isError, error, refetch } = useCheckoutPreview()
   const placeOrder = usePlaceOrder()
   const [method, setMethod] = useState<PaymentMethod>('cod')
+  const [redirecting, setRedirecting] = useState(false)
 
   if (!delivery) return <Navigate to="/dashboard/checkout/address" replace />
   if (isLoading) return <Skeleton className="h-[28rem] w-full rounded-xl" />
@@ -54,6 +55,12 @@ export function Checkout() {
       { delivery, paymentMethod: method },
       {
         onSuccess: (res) => {
+          if (res.data.paymentUrl) {
+            // Card: leave the site for Stripe Checkout. The order is confirmed when we come back.
+            setRedirecting(true)
+            window.location.assign(res.data.paymentUrl)
+            return
+          }
           toast.success(res.message, { description: res.data.orders.map((o) => o.orderNumber).join(', ') })
           navigate('/dashboard/orders', { replace: true, state: { placed: res.data } })
         },
@@ -158,13 +165,18 @@ export function Checkout() {
         </div>
 
         <OrderSummary summary={cart.summary} storeCount={cart.stores.length}>
-          <Button className="w-full" size="lg" disabled={placeOrder.isPending || cart.summary.hasProblems} onClick={handlePlace}>
-            {placeOrder.isPending && <Loader2 className="animate-spin" />}
-            Place order
+          <Button className="w-full" size="lg" disabled={placeOrder.isPending || redirecting || cart.summary.hasProblems} onClick={handlePlace}>
+            {(placeOrder.isPending || redirecting) && <Loader2 className="animate-spin" />}
+            {method === 'online' ? (redirecting ? 'Opening Stripe...' : 'Pay with card') : 'Place order'}
           </Button>
           <Button variant="ghost" className="w-full" asChild>
             <Link to="/dashboard/checkout/address"><ArrowLeft /> Back</Link>
           </Button>
+          {method === 'online' && (
+            <p className="text-center text-xs text-muted-foreground">
+              You will pay on Stripe. Test mode: use card 4242 4242 4242 4242, any future date and any CVC.
+            </p>
+          )}
         </OrderSummary>
       </div>
     </>
