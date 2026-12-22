@@ -41,3 +41,8 @@ export const CATEGORIES = [
   { name: 'Snacks', slug: 'snacks' },
   { name: 'Pantry Staples', slug: 'pantry-staples' },
 ]
+
+// Same list as the server (constants/index.js)
+export const PRODUCT_UNITS = ['kg', '500 g', '250 g', 'g', 'litre', '500 ml', 'ml', 'piece', 'dozen', 'pack', 'bundle'] as const
+
+export const LOW_STOCK_LIMIT = 10

@@ -6,6 +6,11 @@ import { PagePlaceholder } from '@/components/shared/PagePlaceholder'
 import { DashboardHome } from '@/pages/dashboard/DashboardHome'
 import { PendingApproval } from '@/pages/dashboard/PendingApproval'
 import { Profile } from '@/pages/dashboard/Profile'
+import { AddProduct } from '@/pages/manager/AddProduct'
+import { EditProduct } from '@/pages/manager/EditProduct'
+import { ManageOrders } from '@/pages/manager/ManageOrders'
+import { ManagerOverview } from '@/pages/manager/ManagerOverview'
+import { MyStore } from '@/pages/manager/MyStore'
 import { Cart } from '@/pages/customer/Cart'
 import { Checkout } from '@/pages/customer/Checkout'
 import { CustomerOverview } from '@/pages/customer/CustomerOverview'
@@ -67,11 +72,11 @@ export const router = createBrowserRouter([
       { path: 'orders', element: only(CUSTOMER, <MyOrders />) },
 
       // Store Manager
-      { path: 'manager', element: only(MANAGER, <PagePlaceholder title="Manager overview" phase="Phase 9" />) },
-      { path: 'my-store', element: only(MANAGER, <PagePlaceholder title="My store" phase="Phase 9" />) },
-      { path: 'add-product', element: only(MANAGER, <PagePlaceholder title="Add product" phase="Phase 9" />) },
-      { path: 'edit-product/:id', element: only(MANAGER, <PagePlaceholder title="Edit product" phase="Phase 9" />) },
-      { path: 'manage-orders', element: only(MANAGER, <PagePlaceholder title="Manage orders" phase="Phase 9" />) },
+      { path: 'manager', element: only(MANAGER, <ManagerOverview />) },
+      { path: 'my-store', element: only(MANAGER, <MyStore />) },
+      { path: 'add-product', element: only(MANAGER, <AddProduct />) },
+      { path: 'edit-product/:id', element: only(MANAGER, <EditProduct />) },
+      { path: 'manage-orders', element: only(MANAGER, <ManageOrders />) },
       { path: 'pending', element: <PendingApproval /> },
 
       // Admin

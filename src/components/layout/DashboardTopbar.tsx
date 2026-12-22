@@ -16,13 +16,17 @@ const EXTRA_TITLES: Record<string, string> = {
   '/dashboard/pending': 'Approval',
 }
 
+// Pages with an id in the address
+
+const titleFromPrefix = (pathname: string) => (pathname.startsWith('/dashboard/edit-product/') ? 'Edit Product' : undefined)
+
 export function DashboardTopbar({ user }: { user: AppUser }) {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
   // Page title = the sidebar label of the current page (or of a page that is not in the sidebar)
   const current = DASHBOARD_NAV[user.role].find((item) => item.to === pathname)
-  const title = current?.label ?? EXTRA_TITLES[pathname] ?? 'Dashboard'
+  const title = current?.label ?? EXTRA_TITLES[pathname] ?? titleFromPrefix(pathname) ?? 'Dashboard'
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur sm:px-6">
