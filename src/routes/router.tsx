@@ -5,6 +5,12 @@ import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { PagePlaceholder } from '@/components/shared/PagePlaceholder'
 import { DashboardHome } from '@/pages/dashboard/DashboardHome'
 import { PendingApproval } from '@/pages/dashboard/PendingApproval'
+import { Profile } from '@/pages/dashboard/Profile'
+import { Cart } from '@/pages/customer/Cart'
+import { Checkout } from '@/pages/customer/Checkout'
+import { CustomerOverview } from '@/pages/customer/CustomerOverview'
+import { DeliveryAddress } from '@/pages/customer/DeliveryAddress'
+import { MyOrders } from '@/pages/customer/MyOrders'
 import { ForgotPassword } from '@/pages/auth/ForgotPassword'
 import { Login } from '@/pages/auth/Login'
 import { Register } from '@/pages/auth/Register'
@@ -48,14 +54,14 @@ export const router = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <DashboardHome /> },
-      { path: 'profile', element: <PagePlaceholder title="Profile" phase="Phase 8-10" /> },
+      { path: 'profile', element: <Profile /> },
 
       // Customer
-      { path: 'customer', element: only(CUSTOMER, <PagePlaceholder title="Customer overview" phase="Phase 10" />) },
-      { path: 'cart', element: only(CUSTOMER, <PagePlaceholder title="My cart" phase="Phase 10" />) },
-      { path: 'checkout/address', element: only(CUSTOMER, <PagePlaceholder title="Delivery address" phase="Phase 10" />) },
-      { path: 'checkout', element: only(CUSTOMER, <PagePlaceholder title="Checkout" phase="Phase 10" />) },
-      { path: 'orders', element: only(CUSTOMER, <PagePlaceholder title="My orders" phase="Phase 10" />) },
+      { path: 'customer', element: only(CUSTOMER, <CustomerOverview />) },
+      { path: 'cart', element: only(CUSTOMER, <Cart />) },
+      { path: 'checkout/address', element: only(CUSTOMER, <DeliveryAddress />) },
+      { path: 'checkout', element: only(CUSTOMER, <Checkout />) },
+      { path: 'orders', element: only(CUSTOMER, <MyOrders />) },
 
       // Store Manager
       { path: 'manager', element: only(MANAGER, <PagePlaceholder title="Manager overview" phase="Phase 9" />) },
