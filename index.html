@@ -7,12 +7,21 @@
     <meta name="description" content="GreenBasket - order fresh groceries from local stores and get them delivered to your door." />
     <meta name="theme-color" content="#1F6F4A" />
     <title>GreenBasket | Fresh Groceries Delivered</title>
+    <script>
+      // Apply the saved theme before the page paints (no white flash in dark mode)
+      try {
+        var t = localStorage.getItem('gb-theme') || 'system';
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
     <style>
       /* Initial loading screen: visible instantly, replaced when React starts */
       .gb-splash { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #FBFCFA; font-family: system-ui, sans-serif; color: #5B6B63; }
       .gb-splash-logo { width: 64px; height: 64px; border-radius: 16px; background: #1F6F4A; display: flex; align-items: center; justify-content: center; animation: gb-bounce 1.2s ease-in-out infinite; box-shadow: 0 10px 25px rgba(31, 111, 74, .25); }
       .gb-splash-bar { width: 160px; height: 6px; border-radius: 999px; background: #E8F3EC; overflow: hidden; }
       .gb-splash-bar span { display: block; width: 50%; height: 100%; border-radius: 999px; background: #1F6F4A; animation: gb-slide 1.1s ease-in-out infinite; }
+      .dark .gb-splash { background: #0F1C16; color: #A9BDB2; }
+      .dark .gb-splash-bar { background: #1F3329; }
       @keyframes gb-bounce { 50% { transform: translateY(-8px); } }
       @keyframes gb-slide { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
     </style>

@@ -6,6 +6,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/context/AuthProvider'
+import { ThemeProvider } from '@/context/ThemeProvider'
 import { router } from '@/routes/router'
 import './index.css'
 
@@ -29,6 +30,7 @@ function GoogleProvider({ children }: { children: ReactNode }) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <ThemeProvider>
     <GoogleProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
@@ -39,5 +41,6 @@ createRoot(document.getElementById('root')!).render(
         </AuthProvider>
       </QueryClientProvider>
     </GoogleProvider>
+    </ThemeProvider>
   </StrictMode>,
 )
