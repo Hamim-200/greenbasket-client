@@ -4,6 +4,7 @@ import { AuthContext, type AuthContextValue, type RegisterInput } from '@/contex
 import { api } from '@/lib/api'
 import { authClient } from '@/lib/auth-client'
 import { clearTokens, getSessionToken } from '@/lib/token'
+import { clearDelivery } from '@/lib/checkout-draft'
 import type { ApiResponse, AppUser } from '@/types'
 
 // Better Auth returns { data, error }. This turns an error into a thrown Error
@@ -88,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearTokens()
       setUser(null)
       queryClient.clear() // drop cached cart, orders and stats of this user
+      clearDelivery() // and the saved delivery address
     }
   }, [queryClient])
 
