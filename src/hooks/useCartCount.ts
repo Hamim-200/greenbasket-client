@@ -1,7 +1,7 @@
-/**
- * Number of items in the customer's cart, shown on the navbar badge.
- * Placeholder until Phase 10, when it reads the real cart from the API.
- */
+import { useCart } from '@/hooks/useCart'
+
+/** Number of items in the customer's cart, shown on the navbar badge. */
 export function useCartCount(): number {
-  return 0
+  const { data } = useCart()
+  return data?.summary.itemCount ?? 0
 }
