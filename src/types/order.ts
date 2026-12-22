@@ -101,6 +101,9 @@ export interface CheckoutResult {
   checkoutId: string
   total: number
   orders: { _id: string; orderNumber: string; total: number }[]
+  // Card payments only: where to send the customer, and our payment id
+  paymentUrl?: string
+  tranId?: string
 }
 
 export interface CustomerStats {
@@ -111,4 +114,15 @@ export interface CustomerStats {
   cancelledOrders: number
   totalSpent: number
   recentOrders: Order[]
+}
+
+export type TransactionStatus = 'Pending' | 'Success' | 'Failed' | 'Cancelled'
+
+export interface PaymentResult {
+  tranId: string
+  status: TransactionStatus
+  amount: number
+  paidAt: string | null
+  failureReason: string
+  orders: { _id: string; orderNumber: string; total: number; orderStatus: OrderStatus; paymentStatus: PaymentStatus; store: { name: string } }[]
 }
