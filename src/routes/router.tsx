@@ -8,7 +8,10 @@ import { PendingApproval } from '@/pages/dashboard/PendingApproval'
 import { ForgotPassword } from '@/pages/auth/ForgotPassword'
 import { Login } from '@/pages/auth/Login'
 import { Register } from '@/pages/auth/Register'
-import { GuestRoute, RoleRoute } from '@/routes/guards'
+import { GuestRoute, PrivateRoute, RoleRoute } from '@/routes/guards'
+import { Home } from '@/pages/public/Home'
+import { ProductDetails } from '@/pages/public/ProductDetails'
+import { Shop } from '@/pages/public/Shop'
 import type { Role } from '@/types'
 import { ErrorPage } from '@/pages/errors/ErrorPage'
 import { NotFound } from '@/pages/errors/NotFound'
@@ -27,9 +30,9 @@ export const router = createBrowserRouter([
     element: <MainLayout />,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <PagePlaceholder title="Home" phase="Phase 7" /> },
-      { path: 'shop', element: <PagePlaceholder title="Shop" phase="Phase 7" /> },
-      { path: 'products/:id', element: <PagePlaceholder title="Product details" phase="Phase 7" /> },
+      { index: true, element: <Home /> },
+      { path: 'shop', element: <Shop /> },
+      { path: 'products/:id', element: <PrivateRoute><ProductDetails /></PrivateRoute> },
       { path: 'login', element: <GuestRoute><Login /></GuestRoute> },
       { path: 'register', element: <GuestRoute><Register /></GuestRoute> },
       { path: 'forgot-password', element: <ForgotPassword /> },

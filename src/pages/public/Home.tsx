@@ -1,6 +1,7 @@
 import { FeaturedProducts } from '@/components/home/FeaturedProducts'
 import { HeroSlider } from '@/components/home/HeroSlider'
 import { HowItWorks } from '@/components/home/HowItWorks'
+import { Reviews } from '@/components/home/Reviews'
 import { ShopByCategory } from '@/components/home/ShopByCategory'
 import { ShopByStore } from '@/components/home/ShopByStore'
 import { SpecialOffers } from '@/components/home/SpecialOffers'
@@ -13,8 +14,9 @@ export function Home() {
       <ShopByCategory />
       <FeaturedProducts />
       <SpecialOffers />
-      <WhyChooseUs />
       <ShopByStore />
+      <WhyChooseUs />
+      <Reviews />
       <HowItWorks />
     </>
   )

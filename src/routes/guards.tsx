@@ -4,17 +4,32 @@ import { Navigate, useLocation } from 'react-router'
 import { toast } from 'sonner'
 import { PageLoader } from '@/components/layout/PageLoader'
 import { useAuth } from '@/hooks/useAuth'
-import { homeFor } from '@/lib/auth-redirect'
+import { homeFor, redirectAfterLogin } from '@/lib/auth-redirect'
 import type { Role } from '@/types'
 
 // Client guards are only for a smooth experience.
 // The server checks every rule again on each request.
 
-// Logged-in users do not need /login or /register.
+// Logged-in users do not need /login or /register. Right after logging in,
+// this also sends them back to the page they wanted (state.from).
 export function GuestRoute({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
+  const location = useLocation()
   if (loading) return <PageLoader />
-  if (user) return <Navigate to={homeFor(user)} replace />
+  if (user) {
+    const from = (location.state as { from?: { pathname?: string; search?: string } } | null)?.from
+    const target = from?.pathname ? `${from.pathname}${from.search ?? ''}` : null
+    return <Navigate to={redirectAfterLogin(user, target)} replace />
+  }
+  return children
+}
+
+// Any logged-in user (e.g. Product Details). Visitors go to Login and come back.
+export function PrivateRoute({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth()
+  const location = useLocation()
+  if (loading) return <PageLoader />
+  if (!user) return <Navigate to="/login" replace state={{ from: location }} />
   return children
 }
 
