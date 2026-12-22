@@ -2,10 +2,12 @@ import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { MainLayout } from '@/layouts/MainLayout'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
-import { PagePlaceholder } from '@/components/shared/PagePlaceholder'
 import { DashboardHome } from '@/pages/dashboard/DashboardHome'
 import { PendingApproval } from '@/pages/dashboard/PendingApproval'
 import { Profile } from '@/pages/dashboard/Profile'
+import { AdminOverview } from '@/pages/admin/AdminOverview'
+import { ManageManagers } from '@/pages/admin/ManageManagers'
+import { Transactions } from '@/pages/admin/Transactions'
 import { AddProduct } from '@/pages/manager/AddProduct'
 import { EditProduct } from '@/pages/manager/EditProduct'
 import { ManageOrders } from '@/pages/manager/ManageOrders'
@@ -31,7 +33,6 @@ import { ErrorPage } from '@/pages/errors/ErrorPage'
 import { NotFound } from '@/pages/errors/NotFound'
 
 // Every route of GreenBasket (see PROJECT_ANALYSIS.md section 16).
-// <PagePlaceholder> elements are swapped for real pages phase by phase.
 // DashboardLayout itself requires a login. RoleRoute limits a page to roles.
 
 const only = (roles: Role[], element: ReactNode) => <RoleRoute roles={roles}>{element}</RoleRoute>
@@ -80,9 +81,9 @@ export const router = createBrowserRouter([
       { path: 'pending', element: <PendingApproval /> },
 
       // Admin
-      { path: 'admin', element: only(ADMIN, <PagePlaceholder title="Admin overview" phase="Phase 8" />) },
-      { path: 'managers', element: only(ADMIN, <PagePlaceholder title="Store managers" phase="Phase 8" />) },
-      { path: 'transactions', element: only(ADMIN, <PagePlaceholder title="Transactions" phase="Phase 8" />) },
+      { path: 'admin', element: only(ADMIN, <AdminOverview />) },
+      { path: 'managers', element: only(ADMIN, <ManageManagers />) },
+      { path: 'transactions', element: only(ADMIN, <Transactions />) },
 
       { path: '*', element: <NotFound /> },
     ],
