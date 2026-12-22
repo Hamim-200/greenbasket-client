@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { DashboardSidebar } from '@/components/layout/DashboardSidebar'
 import { DASHBOARD_NAV } from '@/components/layout/dashboardNav'
+import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { UserMenu } from '@/components/layout/UserMenu'
 import type { AppUser } from '@/types'
 
@@ -40,7 +41,10 @@ export function DashboardTopbar({ user }: { user: AppUser }) {
         <p className="text-sm font-medium leading-tight">{user.name}</p>
         <p className="text-xs text-muted-foreground">{user.email}</p>
       </div>
-      <UserMenu />
+      <div className="flex items-center gap-1">
+        <ThemeToggle />
+        <UserMenu />
+      </div>
     </header>
   )
 }

@@ -11,6 +11,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { Logo } from '@/components/layout/Logo'
+import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { UserMenu } from '@/components/layout/UserMenu'
 import { useAuth } from '@/hooks/useAuth'
 import { useCartCount } from '@/hooks/useCartCount'
@@ -49,7 +50,8 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ThemeToggle />
           {showCart && (
             <Button variant="ghost" size="icon" asChild className="relative" aria-label={`Cart with ${cartCount} items`}>
               <Link to="/dashboard/cart">
