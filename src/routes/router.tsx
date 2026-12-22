@@ -18,6 +18,9 @@ import { GuestRoute, PrivateRoute, RoleRoute } from '@/routes/guards'
 import { Home } from '@/pages/public/Home'
 import { ProductDetails } from '@/pages/public/ProductDetails'
 import { Shop } from '@/pages/public/Shop'
+import { PaymentCancel } from '@/pages/payment/PaymentCancel'
+import { PaymentFail } from '@/pages/payment/PaymentFail'
+import { PaymentSuccess } from '@/pages/payment/PaymentSuccess'
 import type { Role } from '@/types'
 import { ErrorPage } from '@/pages/errors/ErrorPage'
 import { NotFound } from '@/pages/errors/NotFound'
@@ -42,9 +45,9 @@ export const router = createBrowserRouter([
       { path: 'login', element: <GuestRoute><Login /></GuestRoute> },
       { path: 'register', element: <GuestRoute><Register /></GuestRoute> },
       { path: 'forgot-password', element: <ForgotPassword /> },
-      { path: 'payment/success', element: <PagePlaceholder title="Payment successful" phase="Phase 10" /> },
-      { path: 'payment/fail', element: <PagePlaceholder title="Payment failed" phase="Phase 10" /> },
-      { path: 'payment/cancel', element: <PagePlaceholder title="Payment cancelled" phase="Phase 10" /> },
+      { path: 'payment/success', element: only(CUSTOMER, <PaymentSuccess />) },
+      { path: 'payment/fail', element: only(CUSTOMER, <PaymentFail />) },
+      { path: 'payment/cancel', element: only(CUSTOMER, <PaymentCancel />) },
       { path: '*', element: <NotFound /> },
     ],
   },
