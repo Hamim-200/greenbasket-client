@@ -12,7 +12,7 @@ export function PriceTag({ price, finalPrice, discountPercent, unit, size = 'sm'
   const onSale = discountPercent > 0
   return (
     <div className={cn('flex flex-wrap items-baseline gap-x-2', className)}>
-      <span className={cn('font-heading font-bold text-primary', size === 'lg' ? 'text-3xl' : 'text-lg')}>
+      <span className={cn('font-bold text-foreground', size === 'lg' ? 'text-3xl' : 'text-lg')}>
         {formatPrice(finalPrice)}
       </span>
       {onSale && (

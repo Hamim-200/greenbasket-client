@@ -1,7 +1,4 @@
 import { Link } from 'react-router'
-import { motion } from 'motion/react'
-import { Eye, Store } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { PriceTag } from '@/components/product/PriceTag'
@@ -14,47 +11,39 @@ export function ProductCard({ product }: { product: Product }) {
   const detailsUrl = `/products/${product._id}`
 
   return (
-    <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2 }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-xs transition-shadow hover:shadow-md"
-    >
-      <Link to={detailsUrl} className="relative block aspect-square bg-secondary/40 p-6">
-        <ProductImage
-          src={product.image}
-          alt={product.name}
-          className="size-full transition-transform duration-300 group-hover:scale-105"
-        />
+    <article className="group flex h-full flex-col rounded-2xl border bg-card p-3 transition-shadow hover:shadow-md">
+      <Link to={detailsUrl} className="relative block aspect-square overflow-hidden rounded-xl bg-muted/60 p-8">
+        <ProductImage src={product.image} alt={product.name} className="size-full transition-transform duration-300 group-hover:scale-105" />
         {product.discountPercent > 0 && (
-          <Badge className="absolute top-3 left-3 bg-saffron text-saffron-foreground">-{product.discountPercent}%</Badge>
+          <span className="absolute top-3 left-3 rounded-md bg-tomato px-2 py-0.5 text-xs font-semibold text-tomato-foreground">
+            -{product.discountPercent}%
+          </span>
         )}
-        <StockBadge stock={product.stock} className="absolute top-3 right-3 bg-card" />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-xs font-medium tracking-wide text-primary uppercase">{product.category?.name}</p>
-        <Link to={detailsUrl} className="line-clamp-1 font-heading text-base font-semibold hover:text-primary">
+      <div className="flex flex-1 flex-col px-1 pt-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">{product.category?.name}</span>
+          <StockBadge stock={product.stock} />
+        </div>
+        <Link to={detailsUrl} className="mt-1.5 line-clamp-1 font-semibold hover:text-primary">
           {product.name}
         </Link>
-        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Store className="size-3.5" /> <span className="line-clamp-1">{product.store?.name}</span>
-        </p>
+        <p className="line-clamp-1 text-xs text-muted-foreground">{product.store?.name}</p>
         <PriceTag
           price={product.price}
           finalPrice={product.finalPrice}
           discountPercent={product.discountPercent}
           unit={product.unit}
-          className="mt-auto pt-2"
+          className="mt-auto pt-3"
         />
-        <div className="flex gap-2 pt-1">
-          <Button asChild variant="outline" size="sm" className="flex-1">
-            <Link to={detailsUrl}>
-              <Eye /> View Details
-            </Link>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link to={detailsUrl}>View Details</Link>
           </Button>
-          <AddToCartButton product={product} className="flex-1" />
+          <AddToCartButton product={product} />
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

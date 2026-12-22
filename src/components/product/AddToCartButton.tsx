@@ -11,11 +11,13 @@ interface AddToCartButtonProps {
   quantity?: number
   size?: 'sm' | 'default' | 'lg'
   className?: string
+  // Short label ("Add") for small cards
+  compact?: boolean
 }
 
 // Visitors go to Login (and come back). Managers and admins don't shop, so
 // they don't see the button. The real cart call is added in the cart batch.
-export function AddToCartButton({ product, quantity = 1, size = 'sm', className }: AddToCartButtonProps) {
+export function AddToCartButton({ product, quantity = 1, size = 'sm', className, compact }: AddToCartButtonProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -35,9 +37,9 @@ export function AddToCartButton({ product, quantity = 1, size = 'sm', className 
   }
 
   return (
-    <Button size={size} disabled={soldOut} onClick={handleClick} className={cn(className)}>
+    <Button size={size} disabled={soldOut} onClick={handleClick} className={cn(className)} aria-label={`Add ${product.name} to cart`}>
       <ShoppingCart />
-      {soldOut ? 'Sold out' : 'Add to Cart'}
+      {soldOut ? 'Sold out' : compact ? 'Add' : 'Add to Cart'}
     </Button>
   )
 }
