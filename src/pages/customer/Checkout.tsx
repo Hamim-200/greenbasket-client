@@ -77,7 +77,7 @@ export function Checkout() {
       <PageHeader title="Review and pay" description="Check everything once more, then place your order." />
       <CheckoutSteps current={2} />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-4">
           {cart.summary.hasProblems && (
             <Alert variant="destructive">
@@ -104,7 +104,7 @@ export function Checkout() {
 
           {cart.stores.map((group, index) => (
             <Card key={group.store._id} className="gap-0 py-0 shadow-none">
-              <CardContent className="p-5">
+              <CardContent className="p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2 border-b pb-3">
                   <p className="flex items-center gap-2 font-medium"><Store className="size-4 text-primary" />{group.store.name}</p>
                   {cart.stores.length > 1 && <span className="text-xs text-muted-foreground">Order {index + 1} of {cart.stores.length}</span>}
@@ -132,7 +132,7 @@ export function Checkout() {
           ))}
 
           <Card className="gap-0 py-0 shadow-none">
-            <CardContent className="p-5">
+            <CardContent className="p-4 sm:p-5">
               <p className="mb-3 font-medium" id="pay-label">Payment method</p>
               <div role="radiogroup" aria-labelledby="pay-label" className="grid gap-3 sm:grid-cols-2">
                 {METHODS.map((m) => {

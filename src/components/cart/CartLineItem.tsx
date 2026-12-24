@@ -18,17 +18,18 @@ export function CartLineItem({ line }: { line: CartLine }) {
   const max = Math.max(1, Math.min(product.stock, MAX_QTY))
 
   return (
-    <div className="flex gap-4 py-4">
+    <div className="flex flex-wrap gap-3 py-4 sm:flex-nowrap sm:gap-4">
       <Link
         to={`/products/${product._id}`}
-        className="flex size-20 shrink-0 items-center justify-center rounded-lg bg-muted/60 p-2 sm:size-24"
+        className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-muted/60 p-2 sm:size-24"
       >
         <ProductImage src={product.image} alt={product.name} className="size-full" />
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <Link to={`/products/${product._id}`} className="line-clamp-1 font-medium hover:text-primary">
+      {/* Phones: the controls move to their own full-width row under the photo and name */}
+      <div className="contents sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:justify-between sm:gap-4">
+        <div className="min-w-0 flex-1">
+          <Link to={`/products/${product._id}`} className="line-clamp-2 font-medium sm:line-clamp-1 hover:text-primary">
             {product.name}
           </Link>
           <p className="text-sm text-muted-foreground">
@@ -44,14 +45,14 @@ export function CartLineItem({ line }: { line: CartLine }) {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 sm:justify-end">
+        <div className="flex w-full items-center gap-3 sm:w-auto sm:gap-4">
           <QuantityStepper
             value={line.quantity}
             max={max}
             disabled={busy || product.stock <= 0}
             onChange={(quantity) => update.mutate({ productId: product._id, quantity })}
           />
-          <p className="w-20 text-right font-semibold tabular-nums">{formatPrice(line.lineTotal)}</p>
+          <p className="ml-auto text-right sm:w-20 font-semibold tabular-nums">{formatPrice(line.lineTotal)}</p>
           <Button
             variant="ghost"
             size="icon"

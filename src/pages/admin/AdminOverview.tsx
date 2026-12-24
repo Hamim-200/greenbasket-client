@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Boxes, ClipboardList, CircleCheck, Hourglass, Store, UserCheck, Users, Wallet } from 'lucide-react'
+import { Boxes, ClipboardList, CircleCheck, Hourglass, Store, UserCheck, Users, Wallet, Warehouse } from 'lucide-react'
 import { OrdersByStatus } from '@/components/admin/OrdersByStatus'
 import { PageHeader } from '@/components/dashboard/PageHeader'
 import { StatCard } from '@/components/dashboard/StatCard'
@@ -36,9 +36,10 @@ export function AdminOverview() {
         </Alert>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         <StatCard label="Customers" value={n(s?.totalCustomers)} icon={Users} loading={isLoading} />
         <StatCard label="Store managers" value={n(s?.totalManagers)} icon={UserCheck} loading={isLoading} hint={`${n(s?.pendingManagers)} waiting for approval`} />
+        <StatCard label="Total stores" value={n(s?.totalStores)} icon={Warehouse} loading={isLoading} hint="Active and hidden" />
         <StatCard label="Active stores" value={n(s?.activeStores)} icon={Store} loading={isLoading} hint="Visible in the shop" />
         <StatCard label="Products" value={n(s?.totalProducts)} icon={Boxes} loading={isLoading} />
         <StatCard label="Total orders" value={n(s?.totalOrders)} icon={ClipboardList} loading={isLoading} />

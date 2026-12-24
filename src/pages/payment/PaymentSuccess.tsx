@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { CircleCheck, CircleX, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { usePaymentConfirm } from '@/hooks/usePayment'
@@ -42,17 +42,9 @@ export function PaymentSuccess() {
     )
   }
 
+  // Declined, expired or cancelled: show the "Payment failed" page
   if (result?.status !== 'Success') {
-    return (
-      <PaymentStatusCard
-        icon={CircleX}
-        tone="danger"
-        title="Payment not completed"
-        description={`${result?.failureReason || 'The payment did not go through.'} Nothing was charged and your cart is still saved.`}
-      >
-        <Button asChild><Link to="/dashboard/cart">Back to cart</Link></Button>
-      </PaymentStatusCard>
-    )
+    return <Navigate to="/payment/fail" replace state={{ reason: result?.failureReason }} />
   }
 
   return (

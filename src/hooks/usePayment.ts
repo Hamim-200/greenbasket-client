@@ -24,7 +24,7 @@ export function usePaymentConfirm(sessionId: string | null) {
     refetchOnWindowFocus: false,
     refetchInterval: (q) => (q.state.data?.data.status === 'Pending' && q.state.dataUpdateCount < MAX_CHECKS ? 2500 : false),
   })
-  useRefreshShop(query.data?.data.status === 'Success')
+  useRefreshShop(Boolean(query.data && query.data.data.status !== 'Pending'))
   return query
 }
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { CircleCheck, ClipboardList, Hourglass, ShoppingCart, Truck, Wallet } from 'lucide-react'
+import { CircleCheck, CircleX, ClipboardList, Hourglass, ShoppingCart, Truck, Wallet } from 'lucide-react'
 import { PageHeader } from '@/components/dashboard/PageHeader'
 import { StatCard } from '@/components/dashboard/StatCard'
 import { OrderStatusBadge } from '@/components/order/OrderStatusBadge'
@@ -31,14 +31,15 @@ export function CustomerOverview() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard label="Total orders" value={stats?.totalOrders ?? 0} icon={ClipboardList} loading={isLoading} />
         <StatCard label="Pending" value={stats?.pendingOrders ?? 0} icon={Hourglass} loading={isLoading} hint="Waiting for the store to confirm" />
         <StatCard label="On the way" value={stats?.activeOrders ?? 0} icon={Truck} loading={isLoading} hint="Not delivered or cancelled yet" />
         <StatCard label="Delivered" value={stats?.completedOrders ?? 0} icon={CircleCheck} loading={isLoading} />
+        <StatCard label="Cancelled" value={stats?.cancelledOrders ?? 0} icon={CircleX} loading={isLoading} />
       </div>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_300px]">
+      <div className="mt-6 grid items-start gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_300px]">
         <Card className="gap-0 shadow-none">
           <CardHeader className="flex flex-row items-center justify-between pb-4">
             <CardTitle className="text-lg">Recent orders</CardTitle>

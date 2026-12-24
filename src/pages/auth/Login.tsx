@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { AlertCircle, Loader2, LogIn } from 'lucide-react'
+import { Loader2, LogIn } from 'lucide-react'
 import { toast } from 'sonner'
 import { AuthShell, OrDivider } from '@/components/auth/AuthShell'
 import { GOOGLE_ENABLED, GoogleButton } from '@/components/auth/GoogleButton'
 import { PasswordInput } from '@/components/auth/PasswordInput'
-import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -25,15 +24,16 @@ export function Login() {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
   const goNext = (user: AppUser) => navigate(redirectAfterLogin(user, from), { replace: true })
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    setError('')
-    if (!email.trim() || !password) return setError('Please enter your email and password.')
+    if (!email.trim() || !password) {
+      toast.error('Please enter your email and password.', { id: 'login-error' })
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -41,7 +41,7 @@ export function Login() {
       toast.success(`Welcome back, ${user.name.split(' ')[0]}!`)
       goNext(user)
     } catch (err) {
-      setError(getErrorMessage(err, 'Login failed'))
+      toast.error(getErrorMessage(err, 'Login failed'), { id: 'login-error' })
     } finally {
       setSubmitting(false)
     }
@@ -49,13 +49,6 @@ export function Login() {
 
   return (
     <AuthShell title="Welcome back" subtitle="Log in to shop, track orders or manage your store.">
-      {error && (
-        <Alert variant="destructive" className="mb-5">
-          <AlertCircle />
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-
       <form onSubmit={handleSubmit} className="grid gap-5" noValidate>
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>

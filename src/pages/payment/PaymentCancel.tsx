@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { CircleCheck, Loader2, Undo2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { usePaymentCancel } from '@/hooks/usePayment'
 import { PaymentStatusCard } from './PaymentStatusCard'
 
-// Stripe sends the customer here with ?tran_id=... when they press "Back" on the payment page
+// Stripe sends the customer here with ?tran_id=... when they press "Back" on the payment page.
+// If their card was declined before that, they go on to the "Payment failed" page.
 export function PaymentCancel() {
   const [params] = useSearchParams()
   const tranId = params.get('tran_id')
@@ -30,6 +31,10 @@ export function PaymentCancel() {
         <Button asChild><Link to="/dashboard/orders">View my orders</Link></Button>
       </PaymentStatusCard>
     )
+  }
+
+  if (cancel.data?.data.status === 'Failed') {
+    return <Navigate to="/payment/fail" replace state={{ reason: cancel.data.data.failureReason }} />
   }
 
   return (

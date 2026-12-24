@@ -35,6 +35,7 @@ export interface AdminStats {
   totalCustomers: number
   totalManagers: number
   pendingManagers: number
+  totalStores: number
   activeStores: number
   totalProducts: number
   totalOrders: number

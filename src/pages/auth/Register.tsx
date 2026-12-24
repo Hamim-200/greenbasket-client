@@ -1,13 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { AlertCircle, Loader2, ShoppingBag, Store, UserPlus } from 'lucide-react'
+import { Loader2, ShoppingBag, Store, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import { AuthShell, OrDivider } from '@/components/auth/AuthShell'
 import { GOOGLE_ENABLED, GoogleButton } from '@/components/auth/GoogleButton'
 import { PasswordChecklist } from '@/components/auth/PasswordChecklist'
 import { PasswordInput } from '@/components/auth/PasswordInput'
-import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -48,7 +47,6 @@ export function Register() {
     storeAddress: '',
   })
   const [errors, setErrors] = useState<Errors>({})
-  const [serverError, setServerError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
   const isManager = form.role === 'manager'
@@ -67,7 +65,6 @@ export function Register() {
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    setServerError('')
     const found = validate()
     setErrors(found)
     if (Object.keys(found).length) return
@@ -90,7 +87,7 @@ export function Register() {
       }
       navigate(redirectAfterLogin(user, from), { replace: true })
     } catch (err) {
-      setServerError(getErrorMessage(err, 'Registration failed'))
+      toast.error(getErrorMessage(err, 'Registration failed'), { id: 'register-error' })
     } finally {
       setSubmitting(false)
     }
@@ -101,13 +98,6 @@ export function Register() {
 
   return (
     <AuthShell title="Create your account" subtitle="Join as a shopper or open your store on GreenBasket.">
-      {serverError && (
-        <Alert variant="destructive" className="mb-5">
-          <AlertCircle />
-          <AlertDescription>{serverError}</AlertDescription>
-        </Alert>
-      )}
-
       <form onSubmit={handleSubmit} className="grid gap-5" noValidate>
         <fieldset className="grid gap-2">
           <legend className="mb-2 text-sm font-medium">I want to join as</legend>

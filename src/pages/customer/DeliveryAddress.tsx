@@ -63,9 +63,9 @@ export function DeliveryAddress() {
       <PageHeader title="Delivery address" description="Where should we bring your groceries?" />
       <CheckoutSteps current={1} />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Card className="gap-0 py-0 shadow-none">
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-6">
             <form id="address-form" onSubmit={handleSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
               <Field id="name" label="Receiver's name" error={errors.name}>
                 <Input id="name" value={values.name} onChange={set('name')} autoComplete="name" aria-invalid={Boolean(errors.name)} />

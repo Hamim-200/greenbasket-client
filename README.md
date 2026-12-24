@@ -1,78 +1,97 @@
-# React + TypeScript + Vite
+# GreenBasket (client)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Smart grocery marketplace and delivery system.** This is the website. The API is in a separate repository, `greenbasket-server`.
 
-Currently, two official plugins are available:
+- **Live site:** YOUR-SITE
+- **API:** YOUR-API
+- **Server repository:** YOUR-SERVER-REPO
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Purpose
 
-## React Compiler
+Buying groceries often means visiting several shops to compare prices and check what is in stock. GreenBasket brings
+local stores together in one place. Customers order from many stores in one checkout, store managers run their products
+and orders, and an admin looks after the whole platform.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Key features
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+**Everyone**
+- Home page with a three-slide hero, featured products, special offers, stores, categories and customer reviews
+- Shop page with search, category, store, price, sale and stock filters, sorting and pagination
+- Basket Buddy, an AI grocery assistant that suggests real products from the shop
+- Dark and light mode, and a layout for phones, tablets and desktops
 
-## Expanding the ESLint configuration
+**Customers**
+- Register with email and password, or sign in with Google
+- Cart with live stock and prices, delivery address form, and checkout
+- Pay with cash on delivery or by card through Stripe (test mode)
+- Order tracking, order cancelling, an overview page and a profile
+- Write, edit and delete a review of GreenBasket
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Store managers**
+- Overview with product, stock, order and sales numbers, and charts
+- Add, edit and delete products with image upload
+- Move orders step by step from Pending to Delivered
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Admin**
+- Platform overview with numbers and charts
+- Approve, activate and deactivate store managers
+- See and filter every card payment
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## npm packages
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Package | Used for |
+| --- | --- |
+| `react`, `react-dom` | User interface |
+| `react-router` | Pages and protected routes |
+| `@tanstack/react-query` | Loading and caching server data |
+| `axios` | API requests |
+| `better-auth` | Login, registration and sessions |
+| `@react-oauth/google` | Google sign-in button |
+| `tailwindcss`, `@tailwindcss/vite`, `tw-animate-css` | Styling |
+| `shadcn`, `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge` | Accessible UI components |
+| `motion` | Animations |
+| `swiper` | Hero and review sliders |
+| `recharts` | Dashboard charts |
+| `lucide-react` | Icons |
+| `sonner` | Toast messages |
+| `@fontsource-variable/plus-jakarta-sans` | Font |
 
+Built with Vite and TypeScript.
+
+## Run it on your computer
+
+You need Node.js 22.12 or newer, and `greenbasket-server` running.
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file first:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Variable | What it is |
+| --- | --- |
+| `VITE_API_URL` | Address of the API, for example `http://localhost:5000` |
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID. Without it, the Google button is hidden. |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Everything that starts with `VITE_` is public in the browser, so never put a secret in this file.
+
+The site opens at http://localhost:5173. Use `npm run build` to make the production build.
+
+## Folder structure
 
 ```
+src/
+  components/   Reusable parts, grouped by feature
+  context/      Login and theme state
+  hooks/        Data loading hooks
+  layouts/      Public layout and dashboard layout
+  lib/          API calls and helpers
+  pages/        One file per page
+  routes/       Router and route guards
+  types/        TypeScript types
+```
+
+## Deployment
+
+The site runs on Vercel. `vercel.json` sends every path to `index.html`, so reloading any page works.

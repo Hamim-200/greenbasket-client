@@ -86,7 +86,7 @@ export function Cart() {
       />
       <CheckoutSteps current={0} />
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-4">
           {cart.summary.hasProblems && (
             <Alert variant="destructive">
@@ -97,7 +97,7 @@ export function Cart() {
 
           {cart.stores.map((group) => (
             <Card key={group.store._id} className="gap-0 py-0 shadow-none">
-              <CardContent className="p-5">
+              <CardContent className="p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                   <p className="flex items-center gap-2 font-medium">
                     <Store className="size-4 text-primary" /> {group.store.name}
