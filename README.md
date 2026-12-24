@@ -2,9 +2,8 @@
 
 **Smart grocery marketplace and delivery system.** This is the website. The API is in a separate repository, `greenbasket-server`.
 
-- **Live site:** YOUR-SITE
-- **API:** YOUR-API
-- **Server repository:** YOUR-SERVER-REPO
+- **Live site:** [LIVESITE](https://greenbasket-client-iota.vercel.app/)
+- **Server repository:** [SERVER-REPO](https://github.com/Hamim-200/greenbasket-server)
 
 ## Purpose
 
